@@ -71,9 +71,9 @@ python3 -I plugins/blog-precheck/skills/blog-precheck/scripts/redundancy_metrics
 
 ## 플러그인
 
-| 플러그인 | 설치 | 설명 |
-|---|---|---|
-| [blog-precheck](plugins/blog-precheck/README.md) | `/plugin install blog-precheck@comeddy` | AWS 기술 블로그 저자가 리뷰 요청 전에 본인 원고를 먼저 점검합니다. 6개 기준 셀프 게이트 채점, WordPress HTML 변환, 내용 리뷰, 게시 후 Slack 공지 문구 작성을 다룹니다. |
+| 플러그인 | 버전 | 설치 | 설명 |
+|---|---|---|---|
+| [blog-precheck](plugins/blog-precheck/README.md) | 1.0.0 | `/plugin install blog-precheck@comeddy` | AWS 기술 블로그 저자가 리뷰 요청 전에 본인 원고를 먼저 점검합니다. 6개 기준 셀프 게이트 채점, WordPress HTML 변환, 내용 리뷰, 게시 후 Slack 공지 문구 작성을 다룹니다. |
 
 ### blog-precheck 셀프 게이트 기준 요약
 
