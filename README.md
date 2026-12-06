@@ -13,6 +13,20 @@ AWS 기술 블로그 저자용 사전 점검 스킬 blog-precheck을 Claude Code
 
 터미널에서는 같은 명령을 `claude plugin marketplace add comeddy/blog-precheck-plugin`, `claude plugin install blog-precheck@comeddy`로 실행합니다. 업데이트는 `/plugin marketplace update comeddy`로 받습니다. 설치하면 `/blog-precheck:blog-precheck` 스킬이 생깁니다.
 
+## 이 플러그인이 실행하는 것
+
+플러그인은 설치한 사람의 권한으로 동작하므로, 설치 전에 확인할 수 있게 적어 둡니다. 훅, 에이전트, MCP 서버는 없습니다. 스킬 하나와 스크립트 하나가 전부이고, 설치만으로 실행되는 것은 없습니다. 아래 동작은 스킬을 불렀을 때 Claude가 수행하며 Claude Code의 권한 설정을 따릅니다.
+
+| 동작 | 단계 | 범위 |
+|---|---|---|
+| 원고 읽기 | 원고 추출 | 넘겨준 docx 또는 md 파일을 읽습니다. docx는 python-docx로 읽습니다. |
+| `redundancy_metrics.py` 실행 | 셀프 게이트 채점 | 원고를 읽어 점수표를 출력합니다. 네트워크 호출과 파일 쓰기가 없습니다. |
+| 파일 쓰기와 이동 | 구조 변환, 내용 리뷰 | 사용자가 확인한 작업 폴더 안에 `wordpress.md`, `review.md`, `gate-report.md`, `images/`를 만들고 원본 원고를 `src/`로 옮깁니다. |
+| 웹 검색 | 내용 리뷰 | 같은 주제의 블로그를 찾습니다. 원고 주제가 검색어로 나갑니다. |
+| `curl -sI` 요청 | 링크 유효성 확인 | 원고 본문에 있는 링크 주소로 헤더 요청을 보냅니다. |
+
+WordPress에 올리거나 Slack에 게시하지 않습니다. Slack 공지는 문구만 씁니다.
+
 ## 사용 예시
 
 설치한 뒤 Claude Code 세션에서 슬래시 명령이나 평소 말투로 요청합니다. docx 원고를 다루려면 `python-docx`가 필요합니다(`pip install python-docx`).
