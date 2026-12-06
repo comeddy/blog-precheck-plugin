@@ -1,5 +1,6 @@
 {
   "name": "blog-precheck",
+  "version": "1.0.0",
   "description": "AWS 기술 블로그 원고를 리뷰 요청 전에 저자가 직접 점검하는 플러그인 (셀프 채점 · WordPress HTML 변환 · 품질 리뷰)",
   "author": {
     "name": "Youngjin Kim"
